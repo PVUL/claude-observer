@@ -1,4 +1,4 @@
-//! Local SQLite store of usage snapshots — the trend history claude-switcher itself
+//! Local SQLite store of usage snapshots — the trend history accts-switcher itself
 //! doesn't keep. One embedded file, no server; queried for pace/burn over time and,
 //! later, per-ask token spend + the work queue.
 

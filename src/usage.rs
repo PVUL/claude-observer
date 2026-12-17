@@ -1,6 +1,6 @@
-//! Current per-account usage, sourced from `claude-switcher usage --json`.
+//! Current per-account usage, sourced from `accts-switcher usage --json`.
 //!
-//! This is the one network-touching path (claude-switcher queries the Anthropic usage
+//! This is the one network-touching path (accts-switcher queries the Anthropic usage
 //! endpoint). Shelling out keeps claude-observer an "add-on" that reuses the switcher's
 //! account auth; a future standalone mode can hit the endpoint directly (see README).
 
@@ -18,7 +18,7 @@ pub struct Window {
     pub utilization: f64,
 }
 
-/// One Claude account as reported by claude-switcher.
+/// One Claude account as reported by accts-switcher.
 #[derive(Debug, Clone, Deserialize)]
 #[allow(dead_code)] // email/plan/active/available parsed for completeness; not all displayed yet
 pub struct Account {
@@ -57,12 +57,12 @@ pub fn fetch(switcher_bin: &str) -> Result<Vec<Account>> {
     let out = Command::new(switcher_bin)
         .args(["usage", "--json"])
         .output()
-        .with_context(|| format!("running `{switcher_bin} usage --json` (is claude-switcher installed?)"))?;
+        .with_context(|| format!("running `{switcher_bin} usage --json` (is accts-switcher installed?)"))?;
     if !out.status.success() {
         bail!(
             "`{switcher_bin} usage --json` failed: {}",
             String::from_utf8_lossy(&out.stderr).trim()
         );
     }
-    serde_json::from_slice(&out.stdout).context("parsing claude-switcher usage JSON")
+    serde_json::from_slice(&out.stdout).context("parsing accts-switcher usage JSON")
 }

@@ -1,6 +1,6 @@
 //! Interactive terminal UI — the default screen when claude-observer is run with no
 //! subcommand. The Week panel (usage gauge + a bar per day), the account cycled with
-//! ↑/↓, and a status footer with the hotkeys. Mirrors claude-switcher's feel. Renders
+//! ↑/↓, and a status footer with the hotkeys. Mirrors accts-switcher's feel. Renders
 //! native widgets — gauge + bar charts — off the `Analysis` the text `preview` formats.
 //! A Trends panel exists (see `draw_trends` / `TABS`) but is parked for now.
 
@@ -297,7 +297,7 @@ impl App {
         }
     }
 
-    /// Fetch a live usage sample via claude-switcher and record it, then reload.
+    /// Fetch a live usage sample via accts-switcher and record it, then reload.
     fn snapshot(&mut self) {
         if self.demo {
             self.status = Some("demo mode · snapshot disabled (press d to exit)".into());
@@ -1096,14 +1096,14 @@ mod tests {
         let mut store = Store::open(&dir.path().join("t.db")).unwrap();
         crate::seed::run(&mut store, "paul-nhost", 14, true).unwrap();
         crate::seed::run(&mut store, "work", 14, true).unwrap();
-        App::new(store, "claude-switcher".into(), 8)
+        App::new(store, "accts-switcher".into(), 8)
     }
 
     /// An app over an empty store — the fresh-install case (no snapshots yet).
     fn empty_app() -> App {
         let dir = tempfile::tempdir().unwrap();
         let store = Store::open(&dir.path().join("t.db")).unwrap();
-        App::new(store, "claude-switcher".into(), 8)
+        App::new(store, "accts-switcher".into(), 8)
     }
 
     fn press(app: &mut App, code: KeyCode) {

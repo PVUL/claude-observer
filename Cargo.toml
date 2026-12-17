@@ -2,7 +2,7 @@
 name = "claude-observer"
 version = "0.1.0"
 edition = "2021"
-description = "Monitor Claude account usage: 5-hour and weekly windows, pace/trends, and token spend per account. Plays nice with claude-switcher; works standalone."
+description = "Monitor Claude account usage: 5-hour and weekly windows, pace/trends, and token spend per account. Plays nice with accts-switcher; works standalone."
 license = "MIT"
 repository = "https://github.com/PVUL/claude-observer"
 

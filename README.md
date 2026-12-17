@@ -7,10 +7,10 @@ on the table, when your windows are typically under-utilized, burn-rate over tim
 account comparison.
 
 **Scope, deliberately narrow:** this is *not* the live point-in-time gauge.
-[claude-switcher](https://github.com/PVUL/claude-switcher)'s TUI already nails that;
+[accts-switcher](https://github.com/PVUL/accts-switcher)'s TUI already nails that;
 claude-observer is the separate **history + analytics** tool that sits alongside it (may
 merge later). It has its own interactive TUI, but for *exploring recorded patterns* —
-not a real-time meter. It reuses claude-switcher's `usage --json` as its data feed.
+not a real-time meter. It reuses accts-switcher's `usage --json` as its data feed.
 
 ## Why
 
@@ -44,9 +44,9 @@ The collection + inspection primitives are in place:
 - **`claude-observer history <account> [--window five_hour|seven_day]`** — raw samples.
 - **`claude-observer status [--json]`** — a quick current read (bars, % used/left, reset
   countdown, pace projection). Kept lightweight/scriptable — NOT a live TUI (that's
-  claude-switcher's job); mainly a spot-check and the `--json` feed.
+  accts-switcher's job); mainly a spot-check and the `--json` feed.
 
-Data source: `claude-switcher usage --json`.
+Data source: `accts-switcher usage --json`.
 
 ## Roadmap — long-term metrics, not a live view
 
@@ -63,7 +63,7 @@ Data source: `claude-switcher usage --json`.
 6. **Work queue** — fill under-utilized windows with queued tasks sized by learned
    estimates.
 
-_May fold into claude-switcher later; kept separate for now._
+_May fold into accts-switcher later; kept separate for now._
 
 ## Install
 
@@ -84,7 +84,7 @@ On the nix box (no global toolchain): prefix with a nix shell —
 For a dev build without installing, use `cargo build --release` and call the binary by
 its path (`./target/release/claude-observer …`).
 
-Will be packaged into pi-server (like claude-switcher) once past v0.1.
+Will be packaged into pi-server (like accts-switcher) once past v0.1.
 
 ## Quickstart
 
@@ -101,8 +101,8 @@ claude-observer report                              # plain-text summary
 Running with no subcommand launches the interactive TUI; `preview` renders the same
 panels as plain framed text (`--screen overview|trends|both`) for scripts and review.
 
-For **real** data you need [claude-switcher](https://github.com/PVUL/claude-switcher)
-on your `PATH` — `snapshot` shells out to `claude-switcher usage --json` to read your
+For **real** data you need [accts-switcher](https://github.com/PVUL/accts-switcher)
+on your `PATH` — `snapshot` shells out to `accts-switcher usage --json` to read your
 accounts. Then:
 
 ```sh
@@ -119,7 +119,7 @@ accumulates — that's the tool's heartbeat; everything else just analyzes what 
 - **Data store** — SQLite at `$XDG_DATA_HOME/claude-observer/observer.db` (else
   `~/.local/share/claude-observer/observer.db`). Override with `--db <path>` or
   `CLAUDE_OBSERVER_DB`.
-- **claude-switcher binary** — defaults to `claude-switcher` (found on `PATH`).
+- **accts-switcher binary** — defaults to `accts-switcher` (found on `PATH`).
   Override with `--switcher <path>` or `CLAUDE_OBSERVER_SWITCHER`.
 
 Run `claude-observer --help` (or `<cmd> --help`) for all flags.

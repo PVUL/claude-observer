@@ -1,9 +1,9 @@
 //! claude-observer — the usage-metrics / long-term-patterns tool for Claude accounts.
 //!
-//! Collects window-utilization snapshots (via `claude-switcher usage --json`) into a
+//! Collects window-utilization snapshots (via `accts-switcher usage --json`) into a
 //! local SQLite time-series and turns them into patterns: weekly used/free, day-of-week
 //! rhythm, weekday vs weekend, monthly trend, burn. Not a live gauge — that's
-//! claude-switcher's TUI. See README.
+//! accts-switcher's TUI. See README.
 
 mod analysis;
 mod seed;
@@ -20,7 +20,7 @@ use std::path::PathBuf;
 #[derive(Parser)]
 #[command(name = "claude-observer", version, about = "Claude usage metrics & long-term patterns.")]
 struct Cli {
-    #[arg(long, default_value = "claude-switcher", env = "CLAUDE_OBSERVER_SWITCHER")]
+    #[arg(long, default_value = "accts-switcher", env = "CLAUDE_OBSERVER_SWITCHER")]
     switcher: String,
     #[arg(long, env = "CLAUDE_OBSERVER_DB")]
     db: Option<PathBuf>,
